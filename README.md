@@ -1,3 +1,35 @@
+> **Languages:** [English Summary](#-english-summary) | [Documentation complète (Français)](#-documentation-complète-français)
+
+---
+
+## 🇬🇧 English Summary
+
+### Overview
+**LivresGourmands.net** is a full-stack e-commerce online bookstore developed as the final team project for *Advanced Web Programming (420-WA6-AG)* at **Institut Grasset** (Montréal, Fall 2026) by **Zineb Idrissi Kaitouni** and **Abdelbasite Rhidouani**.
+
+### Tech Stack
+- **Front-End:** React 19, Vite 8, React Router DOM 7, React Bootstrap 2, Bootstrap 5, Axios, React Context API (`AuthContext`, `CartContext`), `localStorage` synced with `/api/panier`
+- **Back-End:** Node.js, Express 5, `mysql2`, JWT (`jsonwebtoken`), `bcrypt`, `express-validator`, `cors`, `dotenv`
+- **Database:** MySQL (XAMPP, port `3307`, database `livresgourmands_db` with 12 relational tables)
+- **Design & Documentation:** UML diagrams (`diagrammes/`), design dossier (`conception/`), Figma interactive prototype & 25 UI mockups (`captures-figma/`), application screenshots (`captures/`), and demo video (`demonstration-video/`)
+
+### Key Features Implemented
+- **Front Office:** Home page with carousel and dynamic MySQL catalog; 26-book catalog across 6 categories with search (title, author, ISBN) and real-time stock/out-of-stock indicators; product pages with stock-capped quantity selector, verified buyer reviews (1–5 stars, edit/delete), and moderated comments; persistent cart synced with the REST API; checkout with atomic MySQL transactions (`FOR UPDATE`), server-side price/stock validation, delivery options, and simulated test payment; user profile with `bcrypt`-verified password update.
+- **Gift List Flow ("Parcours Ami"):** Create, rename, and delete gift lists; share via a personal link (`/listes/partage/:code`) without exposing private email or address details; simulated gift purchase updating stock and requested quantities.
+- **Role-Based Back Office (`/dashboard`):** Protected by JWT role-based access control (`editeur`, `administrateur`), live MySQL dashboard statistics, book CRUD, comment moderation (validate/hide/reject), category/user management, and order status transitions (`en_cours` → `payee`/`annulee`, `payee` → `expediee`/`annulee`).
+
+### Quality Assurance & Testing
+- Production bundle verification (`vite build`).
+- Automated permission and validation checks across HTTP status codes (`400`, `401`, `403`, `404`, `409`).
+- End-to-end browser verification across Desktop (`1280×800`), Tablet (`768×1024`), and Mobile (`390×844`) viewports with zero JavaScript console errors.
+
+### Setup & Local Run
+See the full French documentation below for step-by-step Windows/XAMPP installation (`schema.sql`, `donnees_test.sql`, `enrichissement_catalogue.sql`), `.env` configuration, REST API endpoints (`http://localhost:3000/api`), and local test notes.
+
+---
+
+<a id="-documentation-complète-français"></a>
+
 # LivresGourmands.net — Librairie en ligne (Étape 03)
 
 Application web e-commerce complète de vente de livres en ligne (**React + React Bootstrap + Axios + Node.js / Express + MySQL**), réalisée dans le cadre du cours **Programmation Web avancée (`420-WA6-AG`)** à l’**Institut Grasset** (Automne 2026).
